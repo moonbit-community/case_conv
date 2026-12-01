@@ -3,13 +3,8 @@
 /// all word should be in lower case
 /// e.g. ["hello", "world"]
 ///
-pub(all) struct Words(FixedArray[String]) derive (
-  Debug,
-  ToJson,
-  Eq,
-  Compare,
-  Hash,
-)
+#derive(Debug, ToJson, Eq, Compare, Hash)
+pub(all) struct Words(FixedArray[String])
 
 ///|
 pub impl Show for Words with fn output(self, logger) {
@@ -35,6 +30,7 @@ pub impl Show for Words with fn output(self, logger) {
 /// https://en.wikipedia.org/wiki/Letter_case#Kebab_case
 /// https://en.wikipedia.org/wiki/Letter_case#Sentence_case
 /// https://en.wikipedia.org/wiki/Title_case
+#derive(Debug, ToJson, Eq, Compare, Hash)
 pub(all) enum CaseStyle {
   /// UpperCamelCase (PascalCase)
   UpperCamel
@@ -52,7 +48,7 @@ pub(all) enum CaseStyle {
   Title
   /// SHOUTY-KEBAB-CASE
   ShoutyKebab
-} derive(Debug, ToJson, Eq, Compare, Hash)
+}
 
 ///|
 pub impl Show for CaseStyle with fn output(self, logger) {
