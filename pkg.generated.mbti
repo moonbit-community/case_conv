@@ -3,6 +3,7 @@ package "illusory0x0/case_conv"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitlang/core/json",
 }
 
 // Values
@@ -10,6 +11,7 @@ import {
 // Errors
 
 // Types and methods
+#derive(Compare, Eq, Hash, @debug.Debug, @json.ToJson)
 pub(all) enum CaseStyle {
   UpperCamel
   LowerCamel
@@ -19,7 +21,7 @@ pub(all) enum CaseStyle {
   Sentence
   Title
   ShoutyKebab
-} derive(Compare, Eq, Hash, ToJson, @debug.Debug)
+}
 pub fn CaseStyle::compare(Self, Self) -> Int32
 pub fn CaseStyle::equal(Self, Self) -> Bool
 pub fn CaseStyle::hash(Self) -> Int32
@@ -30,12 +32,13 @@ pub fn CaseStyle::op_gt(Self, Self) -> Bool
 pub fn CaseStyle::op_le(Self, Self) -> Bool
 pub fn CaseStyle::op_lt(Self, Self) -> Bool
 pub fn CaseStyle::output(Self, &Logger) -> Unit
-pub fn CaseStyle::to_json(Self) -> Json
+pub fn CaseStyle::to_json(Self) -> @json.Json
 pub fn CaseStyle::to_repr(Self) -> @debug.Repr
 pub fn CaseStyle::to_string(Self) -> String
 pub impl Show for CaseStyle
 
-pub(all) struct Words(FixedArray[String]) derive(Compare, Eq, Hash, ToJson, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug, @json.ToJson)
+pub(all) struct Words(FixedArray[String])
 pub fn Words::compare(Self, Self) -> Int32
 pub fn Words::equal(Self, Self) -> Bool
 pub fn Words::from_kebab(String) -> Self
@@ -63,7 +66,7 @@ pub fn Words::op_gt(Self, Self) -> Bool
 pub fn Words::op_le(Self, Self) -> Bool
 pub fn Words::op_lt(Self, Self) -> Bool
 pub fn Words::output(Self, &Logger) -> Unit
-pub fn Words::to_json(Self) -> Json
+pub fn Words::to_json(Self) -> @json.Json
 pub fn Words::to_repr(Self) -> @debug.Repr
 pub fn Words::to_string(Self) -> String
 pub impl Show for Words
